@@ -259,6 +259,10 @@ const clock={
   clearInterval(id){this.timers.delete(id);},
   update(ms){
     const target=this.time+ms;
+    if (!this.timers.size && !this.tweens.length) {
+      this.time = target;
+      return;
+    }
     // Finish the outgoing pose at its exact deadline before a delayed tween
     // captures its starting pose. Frame boundaries must not change the curve.
     for(let iterations=0;;iterations++){
@@ -278,7 +282,13 @@ const clock={
         if(t.interval)t.due+=t.interval;else this.timers.delete(id);
         t.fn();
       }
-      if(this.time>=target&&![...this.timers.values()].some(t=>t.due<=this.time))break;
+      if (this.time >= target) {
+        let due = false;
+        for (const timer of this.timers.values()) {
+          if (timer.due <= this.time) { due = true; break; }
+        }
+        if (!due) break;
+      }
     }
   },
   reset(){this.time=0;this.timers.clear();this.tweens.length=0;}

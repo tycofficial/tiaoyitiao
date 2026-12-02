@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8').replace(/\r\n/g, '\n');
 const clockSource = html.slice(html.indexOf('const clock='), html.indexOf('const CORE='));
 const tweenSource = html.slice(html.indexOf('  const easing = require(41).default;'),html.indexOf('\n}\n,7:function'));
 function harness() {
