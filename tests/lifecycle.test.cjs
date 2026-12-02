@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
-const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
+const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8').replace(/\r\n/g, '\n');
 function fn(name){
   const start=html.indexOf('function '+name+'(');assert.notEqual(start,-1);let depth=0,quote='',comment='';
   for(let i=html.indexOf('{',start);i<html.length;i++){
